@@ -44,34 +44,15 @@ export default function Navbar() {
                                     <MessageCircle className="w-6 h-6" />
                                     {/* Notification dot could go here */}
                                 </Link>
-                                <div className="relative group">
-                                    <button className="flex items-center gap-2 focus:outline-none ml-1">
-                                        {user.photoURL ? (
-                                            <img src={user.photoURL} alt={user.displayName} className="w-9 h-9 rounded-full border-2 border-white shadow-sm ring-1 ring-gray-100" />
-                                        ) : (
-                                            <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center border-2 border-white shadow-sm">
-                                                <User className="w-5 h-5 text-gray-400" />
-                                            </div>
-                                        )}
-                                    </button>
-                                    {/* Dropdown Menu */}
-                                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl py-2 border border-gray-100 hidden group-hover:block transform opacity-0 group-hover:opacity-100 transition-all duration-200 origin-top-right z-50">
-                                        <div className="px-4 py-3 border-b border-gray-50 mb-1">
-                                            <p className="text-sm font-semibold text-gray-900 truncate">{user.displayName}</p>
-                                            <p className="text-xs text-gray-500 truncate mt-0.5">{user.email}</p>
+                                <Link href="/profile" className="flex items-center gap-2 focus:outline-none ml-1">
+                                    {user.photoURL ? (
+                                        <img src={user.photoURL} alt={user.displayName} className="w-9 h-9 rounded-full border-2 border-white shadow-sm ring-1 ring-gray-100 hover:ring-2 hover:ring-blue-500 transition-all" />
+                                    ) : (
+                                        <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center border-2 border-white shadow-sm hover:ring-2 hover:ring-blue-500 transition-all">
+                                            <User className="w-5 h-5 text-gray-400" />
                                         </div>
-                                        <Link href="/sell" className="block sm:hidden px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
-                                            Sell Item
-                                        </Link>
-                                        <button
-                                            onClick={logOut}
-                                            className="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 transition-colors"
-                                        >
-                                            <LogOut className="w-4 h-4" />
-                                            Sign Out
-                                        </button>
-                                    </div>
-                                </div>
+                                    )}
+                                </Link>
                             </>
                         ) : (
                             <button
